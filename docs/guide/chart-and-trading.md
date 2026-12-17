@@ -80,7 +80,7 @@ On a phone, a trade bar sits above the bottom menu with **Market Buy** and **Mar
 
 ## Copy trading from the chart
 
-If the selected account leads a copy group, every follower copies its **fills** at the follower's ratio, exactly like trades placed in your broker platform. Resting orders and their moves stay on the leader. The account chip shows *Leader → N* so you know when an order will be copied. See [Copy trading](copy-trading.md#what-gets-copied).
+If the selected account leads a copy group, every follower copies its **fills** at the follower's ratio, exactly like trades placed in your broker platform. Resting orders and their moves stay on the leader, unless the group has [Copy limit and stop orders](copy-trading.md#copy-limit-and-stop-orders) on, in which case followers rest the same orders and follow your moves. The account chip shows *Leader → N* so you know when an order will be copied. See [Copy trading](copy-trading.md#what-gets-copied).
 
 ## Good to know
 

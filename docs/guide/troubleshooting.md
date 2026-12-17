@@ -9,7 +9,7 @@ Check these in order:
 1. **Is the follower connected?** In the Cockpit, the dot next to the account should be green. A follower that is not connected cannot receive copies. Click **Reconnect** on the Connections page.
 2. **Is Follow on?** A follower with **Follow** off receives nothing, including exits.
 3. **Is the account locked?** A locked account (manual lockout, session lockout or Daily P&L Lock) receives no copies. Check the Risk Mgmt page.
-4. **Did the leader's order fill?** Followers copy **fills**. A resting limit or stop order on the leader is not copied until it fills, and a cancelled one is never copied. See [Copy trading](copy-trading.md#what-gets-copied).
+4. **Did the leader's order fill?** By default followers copy **fills**. A resting limit or stop order on the leader is not copied until it fills, and a cancelled one is never copied. (In a group with **Copy limit and stop orders** on, followers rest their own copies instead; a copy can stay unfilled when the leader's fills.) See [Copy trading](copy-trading.md#what-gets-copied).
 5. **Is the account in the group you traded?** The leader must be the account the order went to. For TradingView alerts, check which account the webhook token routes to.
 6. **Did the broker refuse it?** Look for a **Failed** order in the Cockpit's Orders panel, or a "Copy failed" / "Copy skipped" email. See [The broker refused an order](#the-broker-refused-an-order).
 7. **Was there a disconnect?** A follower that was disconnected when the leader traded does not catch up later. Bring it in line by hand in your broker platform. Protect closes it when the leader goes flat.

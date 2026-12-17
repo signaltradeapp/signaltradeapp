@@ -1,6 +1,6 @@
 # Copy trading
 
-This page explains exactly what Signal Trade App copies, how follower sizes are worked out, and what happens in the edge cases: partial exits, reversals, reconnects, pausing and flattening.
+This page explains exactly what Signal Trade App copies, how follower sizes are worked out, and what happens in the edge cases: partial exits, reversals, reconnects, pausing and flattening. It also covers the per-group option to [copy limit and stop orders](#copy-limit-and-stop-orders) as resting orders.
 
 ## The basics
 
@@ -35,7 +35,7 @@ On Propr, sizes are fractional (for example 0.003 BTC) and rounded to each marke
 
 ## What gets copied
 
-Every follower uses **Market Execution**. It is always on and there is no setting for it. Followers copy the leader's **fills**, not its resting orders.
+By default every follower uses **Market Execution**: followers copy the leader's **fills**, not its resting orders. The table below is that default. A group can instead copy resting limit and stop orders: see [Copy limit and stop orders](#copy-limit-and-stop-orders).
 
 | Leader does this | Every following follower |
 |---|---|
@@ -58,6 +58,30 @@ What this means for you:
 - **Fill prices can differ.** Followers enter at market, so their fill can be a tick or so away from the leader's, especially when the leader used a limit order.
 - If a broker refuses a leg of the leader's bracket (for example a stop on the wrong side of the market), the leader's bracket is incomplete and the followers have no exit until the leader exits. Check the leader after any rejection notice.
 - Do not trade a follower by hand while it is following. A manual order on a follower is not part of the leader's trade.
+
+## Copy limit and stop orders
+
+A per-group option, off by default. In the Cockpit, click **Edit Group / Accounts** and tick **Copy limit and stop orders**. Followers then rest the same limit and stop orders as the leader instead of waiting for fills.
+
+| Leader does this | Every following follower |
+|---|---|
+| Places a limit or stop (stop-market) order | Gets the same order at the same price: leader order size × ratio. |
+| Moves or resizes it | Its copy is cancelled; once the broker confirms, a new one is placed at the new price and size. A copy that filled in the meantime is not replaced. |
+| Cancels it | Its copy is cancelled. |
+| The order fills | Nothing more is sent. The follower's own copy fills at its broker. |
+| Market order fills | Gets a market order, as by default. |
+| Stop-limit order | Not copied as a resting order. Copied at market when it fills. |
+| Bracket | The entry is copied as a plain order. When the leader's entry fills, the take-profit and stop-loss are copied as a plain limit and a plain stop. No OCO link on followers: when one of the leader's legs fills and its broker cancels the other, that cancel is copied. |
+
+Works on Tradovate and Rithmic, including mixed groups, and for leader orders from any source (broker platform, chart, TradingView alert, API).
+
+Things to know:
+
+- **A follower's copy may not fill when the leader's does.** Each copy is its own order in the queue. Nothing chases it at market.
+- **Protect is off** for the group. Followers are not closed when the leader goes flat. They exit only through their copied orders.
+- If a follower's entry copy did not fill but exit orders were copied later, those exits can open a position on that follower. Check followers' **Working Orders** in the Cockpit.
+- Do not place or cancel orders by hand on a follower in such a group.
+- The option cannot be turned off while the leader still has orders copied to followers. Cancel them (or let them fill) first.
 
 ## Protect
 
